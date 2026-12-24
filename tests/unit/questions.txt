@@ -1,0 +1,98 @@
+# question | what the first passage must say (regex, any case). "-" = nothing in the guide, so no confident answer
+in which week will I be able to see heartbeat of baby? | (heart|beat).*ultrasound|ultrasound.*(heart|beat)
+when can we see the heart beat | (heart|beat).*ultrasound|ultrasound.*(heart|beat)
+when can i hear the baby's heartbeat | hear.*heart|heart.*hear|doppler
+when will i feel the baby kick | (feel|felt).*(1[6-9]|2[0-4])|(1[6-9]|2[0-4]).*(feel|felt|movement)
+which week does the baby start moving | mov
+when can i find out if its a boy or girl | sex|boy|girl
+how soon can we know the gender | sex|boy|girl
+can we have sex | sex
+what week is the glucose test | glucose|diabetes
+when do they test for group b strep | 3[5-7]
+when is down syndrome test done | screen|chromosom|down
+when should i go to the doctor for the first time | first (visit|appointment|prenatal)|call a doctor|before week|visit
+how often will i see the doctor | every|visits
+when does morning sickness stop | week|month
+how long does nausea last | week|month
+when will i start showing | show|bump
+how soon can i take a pregnancy test | miss|period
+how is my due date calculated | 280|40 weeks|last period
+what happens if i go past my due date | overdue|past|induc|4[12]
+how many weeks is full term | 39|37
+when can my baby hear my voice | hear|voice|sound
+when do babies open their eyes in the womb | eye
+when are the lungs fully developed | lung
+when does the brain develop | brain
+when do fingers and toes form | finger|toe
+when does baby turn head down | head.down|turn
+what if baby is not head down | breech|head.first|turn
+when should i pack my hospital bag | bag|pack
+until when can i fly | fly|flight|airline
+can i sleep on my back | side|back
+which side should i sleep on | side
+how long does labor last | hour
+when should i go to the hospital | contraction|water|bleed
+how do i know if its real labor | contraction
+when does milk come in | milk
+how soon can i get pregnant again | again|18 months|three weeks
+how long will i bleed after birth | bleed.*week|lochia|week.*bleed
+when can i have sex after giving birth | sex
+when should i start folic acid | folic
+when am i most fertile | ovulat|fertile
+when should i stop working | work|leave|employer
+do i need to stop working out | exercis|active|activity
+is it ok to go to the gym | exercis|active|activity|weights
+how common is miscarriage | miscarr
+how much weight should i gain | pounds|lb|kg
+how much coffee can i drink | caffeine|coffee
+can i have a glass of wine | alcohol
+can i eat sushi | fish|sushi|raw
+can i take tylenol for headache | acetaminophen|tylenol
+is advil ok | ibuprofen
+how long is c section recovery | c-section
+how often should newborn feed | feed|every
+how do i know my water broke | gush|trickle|waters
+how big is my baby at 20 weeks | 26 cm
+how much does a baby weigh at 38 weeks | 2\.5 and 3\.8
+when does the baby get fingernails | nail
+what is preeclampsia | blood pressure
+what vaccines do i need | vaccine|tdap|flu
+how can my husband help | help|partner|together|you
+what fruits should i avoid | fruit|papaya|wash
+can i take a hot bath | hot|bath
+when will my period come back after birth | period
+why am i so exhausted all the time | tired|energy|rest
+my back is killing me | back
+i cant sleep at night | sleep
+food tastes like metal | metallic|taste
+i cry for no reason | mood|cry|sad|emotion|feel
+pee when i sneeze | pelvic|leak|bladder
+my gums bleed when i brush | gum
+stretch marks removal | stretch mark
+what is an epidural | epidural
+should i get my husband to stop smoking | smok
+can the cat make me sick | cat|litter|toxoplasm
+is it safe to dye my hair | dye
+craving ice and dirt | crav|pica|iron
+how do i calm a crying newborn | cry|sooth|skin|hold|baby
+what should i bring to the hospital | bag|bring|pack|id
+how many diapers should baby have | diaper|wet
+my nipples hurt when feeding | nipple|latch
+what does the placenta do | placenta
+how do twins change things | twin
+best foods for iron | iron
+constipated what to do | constipat|fiber
+what happens at first prenatal visit | visit|blood|urine|history|tests
+when does second trimester begin | 1[34]
+best stroller to buy | -
+can i use retinol | -
+what is the capital of france | -
+how do i fix my car engine | -
+who won the world cup | -
+baby names starting with a | -
+python list comprehension | -
+weather tomorrow | -
+i lost my baby | lost your baby
+raw milk | Avoid raw milk
+constipation | iber|water
+when will i feel the baby kick | 18 and 24

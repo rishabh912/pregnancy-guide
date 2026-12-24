@@ -1,0 +1,72 @@
+# id | how someone might say it. The search by meaning compares a question with these, in addition to the word rules in
+# src/search/urgentSigns.js. "none" marks everyday questions that sound alike but are no warning sign. The closest one wins.
+move | The baby is moving less than usual.
+move | My baby has been very quiet and still all day.
+move | I have not felt any kicks since this morning.
+bleed | I am bleeding heavily and soaking through pads.
+bleed | There is red blood in my underwear.
+fluid | Fluid is leaking from my vagina and won't stop.
+fluid | I felt a gush of water and my pants are wet.
+head | I have a terrible headache that won't go away.
+head | I am seeing spots and flashing lights and my sight is blurry.
+chest | I can't catch my breath even when I am resting.
+chest | My chest feels tight and hurts.
+chest | My heart is racing and pounding.
+faint | I nearly passed out and the room is spinning.
+faint | She is having a seizure.
+pain | I have a really bad pain in my belly that won't stop.
+pain | There is a stabbing pain under my ribs on the right.
+swell | My face and hands suddenly became very puffy.
+swell | One of my calves is red, warm, swollen and painful.
+fever | I have a high temperature and I am shivering.
+vomit | I keep throwing up and can't keep any water down.
+early | I am having regular contractions and I am only 30 weeks.
+bp | My blood pressure reading at home was very high.
+self | I don't want to be here anymore.
+self | I have thoughts of hurting myself or my baby.
+self | Everyone would be better off without me.
+newborn | My newborn is floppy and won't wake up.
+newborn | My baby is struggling to breathe and has blue lips.
+beat | The doctor could not find my baby's heartbeat.
+fall | I fell down the stairs and landed on my belly.
+loss | I am afraid that my baby has died inside me.
+loss | Is my baby dead?
+loss | How do I know if my baby is still alive?
+loss | I think I am having a miscarriage.
+loss | I think I have lost the baby.
+unsure | I feel that something is wrong with my baby.
+unsure | Something doesn't feel right with my pregnancy.
+bleed | I passed a big clot and some tissue.
+move | The kicks are weaker than they were yesterday.
+move | I can't feel him move any more.
+self | I can't go on like this and I want it all to end.
+self | I am scared that I might shake or hurt my baby.
+self | I feel hopeless and worthless.
+self | I want to run away and leave my baby.
+self | I hear voices that tell me to do bad things.
+poison | I took too many pills.
+newborn | My baby is choking.
+newborn | My baby's skin is blue or gray and the baby doesn't respond.
+cord | The umbilical cord is coming out of me.
+born | The baby's head is coming out right now.
+abuse | My partner hits me and I am scared of him.
+none | When will I feel the baby kick for the first time?
+none | When does the baby start moving?
+none | My baby kicks a lot, especially at night.
+none | My baby is moving a lot.
+none | The baby has hiccups.
+none | My newborn won't stop crying.
+none | My baby cries every evening.
+none | My newborn sleeps a lot.
+none | What is my baby doing this week?
+none | How big is my baby and how does the baby grow?
+none | Is my baby healthy?
+none | Can my baby hear my voice?
+none | When can I hear the baby's heartbeat?
+none | How long will I bleed after the birth?
+none | Breastfeeding hurts my nipples.
+none | Is it safe for the baby if I eat or drink this?
+none | How do I look after the cord stump?
+none | I am tired and I can't sleep.
+none | I am nervous about labor and birth.
+none | How do I cope with grief after a miscarriage?

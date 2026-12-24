@@ -1,0 +1,54 @@
+# Written after the search was tuned. Do not tune on this file.
+at what point can the ultrasound pick up a heartbeat | (heart|beat).*ultrasound|ultrasound.*(heart|beat)
+how far along before you feel flutters | 18|flutter
+will the scan tell me if im having a son | sex
+is it dangerous to have a few drinks before i knew | alcohol|drank
+my jeans dont fit anymore is that normal at 10 weeks | bump|cloth|bloat|waist
+what painkiller is allowed | acetaminophen|painkiller
+i have pins and needles in my hands at night | tingl|carpal|numb|wrist
+heartburn after dinner | heartburn
+how do i get a baby to latch | latch|breast
+when does the soft spot or bones harden | bone|skull|soft
+i feel hopeless since having the baby | depress|sad|988|mood
+how long after delivery until i can work out | exercis|active
+what does my partner do during labor | partner|encourag|massage|speak
+is spotting in early pregnancy ok | spotting|bleed
+which cheese is not allowed | cheese
+are x rays at the dentist safe | dental|dentist|x-ray
+do i need the flu shot | flu
+i am 37 and pregnant is that risky | 35|age|older
+what is colostrum | colostrum
+is the baby able to taste what i eat | taste
+how early is too early for the baby to be born | 37|surviv|early
+what happens in an induction | induc
+do i have to push the placenta out | placenta
+why do they test for sugar | diabetes|glucose
+how to turn a breech baby | ECV|turn|breech
+can i eat papaya | papaya
+is a mucus plug a sign of labor | show|mucus|plug
+how much water should i drink daily | glasses|fluid|water
+nosebleeds in pregnancy | nosebleed
+can i take long car rides | car|travel|seat|stretch
+when can i travel after 36 weeks by plane | fly|airline
+sleeping on tummy newborn | back
+baby blues how long | two weeks|2 weeks|blues
+how long should i wait between pregnancies | 18 months|fixed rule|three weeks|between
+do i need prenatal vitamins | folic|vitamin
+itchy hands and feet | itch
+restless legs | leg|cramp
+what is the apgar score | apgar
+does having twins mean c section | twin
+how many scans will i get | ultrasound|scan
+is it true that spicy food starts labor | spicy|myth|labor
+when do i get an rh shot | rh
+swollen feet remedies | feet up|swell|salt
+what week can baby open and close hands | hand|fist|grip|finger
+hair falling out after baby | hair
+what medicine is ok for allergies | allerg|medicine
+can i keep doing yoga | yoga|exercis|active
+how is sex of the baby decided | sex
+can i use a sauna | hot|sauna
+tattoo while pregnant | -
+is botox ok | -
+mortgage rates today | -
+how to train a puppy | -

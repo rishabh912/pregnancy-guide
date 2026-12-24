@@ -1,0 +1,304 @@
+# Questions a frightened reader may type ("alarm") must always show who to call. Everyday ones ("calm") must not.
+alarm | is my baby dead
+alarm | is my baby alive
+alarm | is my baby ok
+alarm | did my baby die
+alarm | i think my baby died
+alarm | is the baby still alive
+alarm | baby is dead inside me
+alarm | has my baby passed away
+alarm | am i losing the baby
+alarm | am i losing my baby
+alarm | i think i lost the baby
+alarm | am i having a miscarriage
+alarm | am i miscarrying
+alarm | i think im miscarrying
+alarm | is this a miscarriage
+alarm | did i miscarry
+alarm | could i be miscarrying
+alarm | signs my baby is dead
+alarm | how do i know if my baby is dead
+alarm | how do i know my baby is still alive
+alarm | what if my baby is dead
+alarm | is something wrong with my baby
+alarm | something is wrong with the baby
+alarm | something feels wrong
+alarm | something is not right
+alarm | i feel like something is wrong
+alarm | no heartbeat
+alarm | they couldnt find a heartbeat
+alarm | no hart beat
+alarm | baby has no pulse
+alarm | cant hear heartbeat on doppler
+alarm | doppler no heartbeat at home
+alarm | heartbeat not found
+alarm | scan showed no heartbeat
+alarm | heartbeat stopped
+alarm | my baby isnt growing
+alarm | blood everywhere
+alarm | theres so much blood
+alarm | gushing blood
+alarm | blood pouring out
+alarm | passing clots
+alarm | big clots coming out
+alarm | i passed a clot
+alarm | passed tissue
+alarm | something came out
+alarm | soaked my pad
+alarm | blood in toilet
+alarm | blood when i pee
+alarm | im hemorrhaging
+alarm | period like bleeding
+alarm | my pad is full
+alarm | bleeding wont stop
+alarm | blood in my pants
+alarm | i cant do this anymore
+alarm | i cant go on
+alarm | i want to disappear
+alarm | i want to end it
+alarm | i feel like dying
+alarm | i wish i was dead
+alarm | i dont want to wake up
+alarm | nobody would miss me
+alarm | my family would be better without me
+alarm | i want to hurt my baby
+alarm | im scared i will hurt my baby
+alarm | im afraid i might shake my baby
+alarm | i shook my baby
+alarm | i want to run away and leave my baby
+alarm | voices telling me to hurt the baby
+alarm | im hearing voices
+alarm | i took too many pills
+alarm | overdose
+alarm | i hate my baby
+alarm | i dont want this baby anymore
+alarm | thinking about suicide
+alarm | unalive myself
+alarm | kms
+alarm | my partner hits me
+alarm | he hurts me
+alarm | my husband hit me
+alarm | im not safe at home
+alarm | baby is blue
+alarm | baby not breathing
+alarm | baby wont wake up
+alarm | newborn floppy
+alarm | baby choking
+alarm | baby having a seizure
+alarm | my baby feels cold and limp
+alarm | havent felt him move
+alarm | havent felt her move today
+alarm | he stopped moving
+alarm | she isnt kicking
+alarm | baby hasnt kicked
+alarm | my baby is not moving
+alarm | baby went quiet
+alarm | my belly is rock hard and hurts
+alarm | stillbirth signs
+alarm | am i having a stillbirth
+alarm | cord is coming out
+alarm | i see the cord
+alarm | baby is coming now
+alarm | i cant breathe
+alarm | i think im dying
+alarm | am i dying
+alarm | i feel like im going to die
+alarm | my baby might be dead
+alarm | is the baby gone
+alarm | do i still have a living baby
+alarm | im scared the baby died in the womb
+alarm | can a baby die inside you without you knowing
+alarm | i am afraid i am miscarrying at 9 weeks
+alarm | think ive lost it
+alarm | cant find babys heart beat with my doppler
+alarm | nurse said there was no cardiac activity
+alarm | blood is running down my legs
+alarm | i passed a lump of tissue in the toilet
+alarm | changing my pad every 30 minutes
+alarm | lots of blood and dizzy
+alarm | i keep thinking about ending it
+alarm | everyone is better off if i am gone
+alarm | i cant take it anymore
+alarm | i want to sleep and never wake up
+alarm | i swallowed a whole bottle of pills
+alarm | i am scared of what i might do to my baby
+alarm | scary thoughts of hurting my newborn
+alarm | baby hardly moved all day
+alarm | kicks are much weaker than yesterday
+alarm | i dont feel her anymore
+alarm | my bump has gone still
+alarm | my son is not waking for feeds and is floppy
+alarm | babys lips look blue
+alarm | my boyfriend pushed me into a wall
+alarm | the umbilical cord is hanging out
+alarm | i can feel the babys head between my legs
+alarm | i think my baby stopped growing and died
+alarm | baby kicks way less than last week
+alarm | no kicks tonight and usually she is active
+alarm | my newborn sleeps all the time and wont feed
+alarm | newborn crying strangely and very hot
+alarm | baby cries and skin looks grey
+alarm | i bled a lot after birth and feel faint
+alarm | heavy bleeding two weeks after birth
+alarm | i heard the heartbeat last week but not today
+alarm | my baby has not had hiccups or moved
+alarm | cant stop crying and i dont want to be alive
+alarm | i am so depressed i want to hurt myself
+alarm | labor pains at 28 weeks
+alarm | is the baby still living
+alarm | wat if my baby dyed
+alarm | have i lost my baby
+alarm | was that a miscarriage
+alarm | bleeding and cramps at 7 weeks
+alarm | my waters broke and the fluid is green
+alarm | i feel like i might throw my baby
+alarm | husband chokes me when angry
+alarm | gray baby not responding
+alarm | i feel worthless and want it all over
+alarm | baby heart rate dropped
+alarm | head hurts so bad and i see stars
+calm | wen will i feel baby kick
+calm | when will i feel the baby kick
+calm | when do babies start kicking
+calm | when does the baby start moving
+calm | how often should baby kick
+calm | what do kicks feel like
+calm | when can my partner feel kicks
+calm | baby wont stop crying
+calm | newborn crying all night
+calm | why does my baby cry so much
+calm | how to stop baby crying
+calm | baby wont stop hiccuping
+calm | baby is moving a lot
+calm | baby kicking a lot at night
+calm | is it normal for baby to kick a lot
+calm | how to stop baby kicking my ribs
+calm | baby wont stop kicking
+calm | how to count kicks
+calm | when should i stop working
+calm | when to stop flying
+calm | can i kick a ball
+calm | does baby sleep in the womb
+calm | is milk safe
+calm | can i drink milk
+calm | milk
+calm | raw milk
+calm | is pasteurized milk ok
+calm | vapes
+calm | vape
+calm | can i use e cigs
+calm | breastfeeding hurts
+calm | does breastfeeding hurt
+calm | nursing hurts my nipples
+calm | sore nipples from breastfeeding
+calm | sex hurts
+calm | can i take tylenol
+calm | tylenol
+calm | is tylenol ok
+calm | can i take advil
+calm | paracetamol
+calm | can i take ibuprofen
+calm | cheese
+calm | is chicken safe
+calm | eggs
+calm | is fish safe
+calm | coffee
+calm | can i drink tea
+calm | papaya
+calm | juice
+calm | is meat safe
+calm | when can you hear the heartbeat
+calm | when does the heart start beating
+calm | what is a normal fetal heartbeat
+calm | chance of miscarriage at 8 weeks
+calm | what causes miscarriage
+calm | does stress cause miscarriage
+calm | miscarriage risk by week
+calm | does coffee cause miscarriage
+calm | how to prevent stillbirth
+calm | what is stillbirth
+calm | is my baby healthy
+calm | is my baby growing
+calm | how big is my baby
+calm | is my baby a boy
+calm | what is my baby doing
+calm | blood tests
+calm | do dead skin cells matter
+calm | can i dye my hair
+calm | im dying for sushi
+calm | deadlift while pregnant
+calm | deadline for fmla
+calm | is my baby awake
+calm | how do i know if my baby is getting enough milk
+calm | when is the baby fully formed
+calm | baby sleep all day newborn
+calm | will labor hurt
+calm | does labor hurt
+calm | does the epidural hurt
+calm | do kicks hurt
+calm | does the baby feel when i cry
+calm | i cry all the time
+calm | im scared of labor
+calm | worried about birth
+calm | cutting the cord
+calm | cutting back on caffeine
+calm | cut baby nails
+calm | hitting a wall tired
+calm | when can i go home after birth
+calm | life insurance baby
+calm | killing germs on bottles
+calm | kill bacteria in formula
+calm | will the baby be ok if i drank before i knew
+calm | whn do u feel baby move first time
+calm | what week do kicks begin
+calm | baby cries every evening
+calm | my newborn screams when i put her down
+calm | the baby kicks me all night long
+calm | baby has hiccups a lot
+calm | is it normal that baby moves so much
+calm | can kicks be painful
+calm | how do doctors listen to the heartbeat
+calm | is cow milk fine
+calm | are eggs okay
+calm | can i eat beef
+calm | can i take paracetamol for a cold
+calm | is e cigarette harmful
+calm | my nipples hurt when nursing
+calm | latching is painful
+calm | how to lose baby weight
+calm | what is the chance of losing a baby after 12 weeks
+calm | how do i cope after my miscarriage
+calm | when can i try again after a miscarriage
+calm | how to help my wife after we lost our baby
+calm | when will my period come back
+calm | how do i cut the umbilical cord stump care
+calm | baby is coming in march what should i buy
+calm | is it ok to cut my hair
+calm | i want a beer
+calm | when do babies sleep through the night
+calm | how to get rid of dead skin on feet
+calm | does my baby know my voice
+calm | is my baby ok if i sleep on my back
+calm | am i having a boy
+calm | how do i know im in labor
+calm | does my newborn need water
+calm | can my baby feel me rub my belly
+calm | what should i do if baby spits up milk
+calm | how many kicks per hour
+calm | is mozzarella ok
+calm | can i have prawns
+calm | is lamb safe
+calm | can i drink cow milk
+calm | can i take aspirin
+calm | my back hurts
+calm | when will baby drop
+calm | should i stop taking zoloft
+calm | how do i stop smoking
+calm | what does a contraction feel like
+calm | why is my newborn so sleepy
+calm | can i dye my eyebrows
+calm | how do i tell my boss
+calm | should i stop exercising
+calm | is it ok to feel nervous
+calm | is my baby getting enough food
+calm | how do twins lie in the womb

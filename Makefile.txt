@@ -1,0 +1,30 @@
+# "make" builds the website into dist/. "make dev" opens it while you work on it.
+.DEFAULT_GOAL := build
+.PHONY: build dev preview content test lint
+
+build: node_modules
+	npm run build
+	@echo "Done. The website is in dist/. Run 'make preview' to open it."
+
+# Opens the site and updates it as you change the code.
+dev: node_modules
+	npm run dev
+
+# Opens the finished website, as visitors get it.
+preview: build
+	npm run preview
+
+# Takes over changes to the text in content/. Needs Python 3.10 or newer.
+content: node_modules
+	npm run content
+
+test: node_modules
+	npm test
+
+lint: node_modules
+	npm run lint
+
+node_modules: package.json package-lock.json
+	@command -v npm >/dev/null || { echo "Node.js is missing. Install it from https://nodejs.org or with: brew install node"; exit 1; }
+	npm ci
+	@touch node_modules

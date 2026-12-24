@@ -1,0 +1,37 @@
+{
+  "name": "pregnancy-guide",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "description": "A plain-language pregnancy guide with cited answers, week by week.",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --open",
+    "build": "node scripts/check-content.js && vite build",
+    "preview": "vite preview --open",
+    "content": "python3 scripts/content/update.py",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:browser": "playwright test",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "ai:dev": "npx wrangler@4 dev -c worker/wrangler.jsonc --port 8787 --var PER_VISITOR:1000 --var PER_DAY:1000",
+    "ai:try": "node scripts/try-ai.js",
+    "ai:deploy": "npx wrangler@4 deploy -c worker/wrangler.jsonc"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.5"
+  }
+}

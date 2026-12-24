@@ -1,0 +1,27 @@
+{
+  // The optional server for AI answers. The site works without it. Setup steps: worker/README.md
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "pregnancy-guide-ai",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // No key is needed: Cloudflare connects the model to this Worker. "remote" makes local tries use the real model too.
+  "ai": { "binding": "AI", "remote": true },
+  "durable_objects": { "bindings": [{ "name": "DAILY_LIMIT", "class_name": "DailyLimit" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DailyLimit"] }],
+  // Questions must not end up in Cloudflare's logs.
+  "observability": { "enabled": false },
+  // Only the one address, not a second public one for every version.
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    // The second model answers if the first one fails, for example because Cloudflare has retired it.
+    "MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    "BACKUP_MODEL": "@cf/openai/gpt-oss-20b",
+    // The sites that may ask, separated by commas. No folder and no slash at the end.
+    "ALLOWED_ORIGINS": "https://rishabh912.github.io",
+    // Answers per visitor per day. The free plan has room for a few hundred a day for everyone together.
+    "PER_VISITOR": "20",
+    // Answers per day for all visitors together, whatever happens to the free allowance.
+    "PER_DAY": "400",
+  },
+}

@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.wrangler/
+.cache/
+.DS_Store
+playwright-report/
+test-results/
+__pycache__/
+
+# Settings and secrets of this computer
+.env*
+.dev.vars
+
+# Left over from the Android version. The signing key must never be published.
+*.jks
+*.apk
+*.tgz
+*.tar.gz
+*.keystore
+*.pem
+*.key

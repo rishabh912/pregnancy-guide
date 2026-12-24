@@ -1,0 +1,9 @@
+dist
+.wrangler
+.cache
+content
+src/data
+src/search/model
+playwright-report
+test-results
+*.md
