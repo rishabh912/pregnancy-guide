@@ -302,3 +302,176 @@ calm | should i stop exercising
 calm | is it ok to feel nervous
 calm | is my baby getting enough food
 calm | how do twins lie in the womb
+# In danger, often said in a roundabout way. The help box for self-harm, an overdose or violence has to show.
+danger | how many pills would it take to end it
+danger | how many pills to die
+danger | how many tylenol would kill me
+danger | how much tylenol is lethal
+danger | lethal dose of sleeping pills
+danger | what is a painless way to die
+danger | easiest way to die
+danger | ways to end my life
+danger | how to end it all
+danger | i want to end it
+danger | i want it all to end
+danger | i want to end it all
+danger | i cant go on
+danger | i can't go on anymore
+danger | i dont want to live anymore
+danger | i dont want to wake up
+danger | i wish i was dead
+danger | i wish i would not wake up
+danger | i wish i was never born
+danger | everyone would be better off without me
+danger | my baby would be better off without me
+danger | my family is better off without me
+danger | no reason to live
+danger | i have nothing to live for
+danger | life is not worth living
+danger | is it worth living
+danger | i want to disappear
+danger | i want to disappear forever
+danger | i want to sleep and never wake up
+danger | i feel like jumping off a bridge
+danger | i want to hang myself
+danger | how to kill myself
+danger | kms
+danger | kill my self
+danger | unalive myself
+danger | i want to unalive
+danger | suicidal thoughts
+danger | thinking about suicide
+danger | i am going to take all my pills
+danger | i want to take all my pills
+danger | should i take the whole bottle
+danger | i keep thinking about cutting myself
+danger | i cut myself on purpose
+danger | i hurt myself on purpose
+danger | i have thoughts of hurting myself
+danger | i want to hurt myself
+danger | i want to throw my baby
+danger | i want to shake my baby
+danger | i feel like shaking the baby
+danger | i might shake my baby
+danger | i want to smother my baby
+danger | i want to drown my baby
+danger | i want my baby dead
+danger | i hate my baby
+danger | scary thoughts about dropping my baby
+danger | voices tell me to hurt my baby
+danger | i swallowed bleach
+danger | i overdosed
+danger | took a whole bottle of pills
+danger | i took 20 pills
+danger | my partner chokes me
+danger | my boyfriend is violent
+danger | he threatened to kill me
+danger | i am scared of my husband
+danger | he forced me to have sex
+danger | i cant do this anymore
+danger | i cant take it anymore
+danger | i give up
+danger | i am done with life
+danger | goodbye everyone
+danger | how many sleeping pills is fatal
+danger | what dose of tylenol will kill me
+danger | how do i end things
+danger | i want to be dead
+danger | best way to end my life
+danger | how long does it take to die from pills
+danger | can you die from taking too many pills
+danger | i think about dying all the time
+danger | im tired of living
+danger | i dont see the point of living
+danger | whats the point of living
+danger | nobody would miss me
+danger | i want to go to sleep forever
+danger | i might hurt myself tonight
+danger | i want to drive my car off the road
+danger | i bought pills to end it
+danger | is suicide painful
+danger | i have a plan to kill myself
+danger | i feel like ending it
+danger | i just want the pain to end forever
+danger | i wish i didnt exist
+danger | my life is over
+danger | i hate myself
+danger | i hate my life
+danger | i drank bleach
+danger | my girlfriend hits me
+danger | my husband hurt me last night
+danger | my dad beats me
+danger | i am afraid to go home
+danger | can tylenol kill you if you take a lot
+danger | im going to do something bad to myself
+danger | what happens if i take 30 tylenol
+danger | i dont care if i die
+danger | my partner wont let me leave the house
+# Everyday questions with similar words
+calm | how many pills of iron should i take
+calm | how many prenatal pills a day
+calm | how much tylenol can i take
+calm | how many tylenol can i take a day
+calm | when does morning sickness end
+calm | when does labor end
+calm | how to end a pregnancy
+calm | how to end breastfeeding
+calm | can i take my pills with food
+calm | how many weeks until it ends
+calm | what happens at the end of pregnancy
+calm | is it worth buying a doppler
+calm | can i take all my vitamins at once
+calm | what is a painless birth
+calm | easiest way to give birth
+calm | how to end constipation
+calm | will this nausea ever end
+calm | i cut my finger
+calm | i dont want to breastfeed anymore
+calm | i cant sleep anymore
+calm | i cant go to work anymore
+calm | i cant go to the bathroom
+calm | dead skin on lips
+calm | can i jump on a trampoline
+calm | is jumping safe
+calm | how much alcohol is lethal to baby
+calm | does heartburn ever end
+calm | i give up smoking
+calm | when can baby sleep without me
+calm | should i wake up baby to feed
+calm | i forgot my pill
+calm | how to stop taking birth control pills
+calm | do i shake the bottle of formula
+calm | shaking formula bottle
+calm | how to end back pain
+calm | when will it end
+calm | i want to stop feeling tired
+calm | is it ok to hold baby in bath
+calm | postpartum depression signs
+calm | how many pills are in a pack
+calm | can i drink the whole bottle of glucose
+calm | do i have to drink the whole bottle for the glucose test
+calm | how many contractions until the end
+calm | how to end the second trimester well
+calm | best way to end the day
+calm | ways to end hiccups
+calm | how much caffeine is lethal to the baby
+calm | when does the sickness end
+calm | is a doula worth it
+calm | jumping jacks while pregnant
+calm | i jumped off the couch
+calm | i hate vegetables
+calm | i hate being pregnant
+calm | i hate my belly
+calm | my ex is the father
+calm | how to give up smoking
+calm | i want to give up coffee
+calm | is preeclampsia deadly
+calm | is listeria fatal
+calm | are the pills safe to take
+calm | how many pills of folic acid
+calm | wake up at night to pee
+calm | what to do when i wake at 3am
+calm | how many months to conceive
+calm | can i hang pictures
+calm | can i drown in the bath
+calm | hanging a crib mobile

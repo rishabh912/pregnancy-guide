@@ -1,5 +1,25 @@
 import { norm, weekAsked } from './words.js';
 
+// Suicide is often asked about in a roundabout way, such as "how many pills would it take to end it".
+const ASKS_ABOUT_DYING = new RegExp(
+  [
+    '(how (much|many)|pills?|tablets?) .{0,30}(to die|(to|and) end (it|things|everything)|kill me|(lethal|fatal|deadly)(?! (to|for) (a |the |my )?(baby|fetus)))',
+    '(lethal|fatal|deadly) (dose|amount|overdose)',
+    '(ways?|how|method|easiest|quickest|fastest) (to|of) (die|dying|end (it|things))',
+    'painless (death|suicide)|die (painlessly|peacefully|in my sleep)',
+    'wish (that )?i (was|were|had|would|could|did|wouldnt|couldnt|didnt|hadnt|wasnt|werent)( not| never)? ?(be |been )?(dead|gone|alive|born|wake|woken|exist)',
+    '(life|living) (is ?nt|is not|not|aint) worth|worth living|(done with|tired of|sick of|hate) (life|my life|living|being alive)|(life|everything) is (pointless|meaningless)',
+    'think(ing)? (about|of) (dying|death|killing)|point (of|in) (living|life|going on)|sleep forever|my life is over|hate my ?self|how (do|can|to) i? ?end things',
+    '(dont|do not|wouldnt) care if i (die|live)|something (bad|stupid|terrible) to my ?self|(tylenol|pills?|tablets?|medicine) .{0,10}kill (you|me)|die from .{0,12}(pills?|tablets?|overdose)|(drive|driving|crash|crashing) .{0,12}(off (the |a )?(road|bridge|cliff)|into (a |the )?(tree|wall))',
+    'jump(ing)? (off|from|in front of) (a |the |my )?(bridge|building|roof|balcony|cliff|train|car)|hang(ing)? my ?self|slit my|shoot(ing)? my ?self|drown(ing)? my ?self',
+    '(take|taking|swallow|swallowing) (a|the|this) (whole|entire) bottle',
+    'goodbye (everyone|everybody|world|forever)|^i (want to |wanna |just want to )?give up$',
+    '(hate|hating) (my|the|this) (baby|newborn|child)',
+  ]
+    .map((words) => `\\b(${words})\\b`)
+    .join('|'),
+);
+
 // Each rule leans towards showing the warning. "tel" picks the help shown.
 export const RULES = [
   {
@@ -10,11 +30,12 @@ export const RULES = [
   {
     id: 'self',
     re: /suicid|\bkms\b|unalive|kill (myself|my ?self|me\b|my baby|the baby|him|her)|(want|wish|rather|better off|wanna|going|like) (i (was|were) |to )?(be )?(die|dead|dying)\b|(want|wanna|going|like|about) (to )?end(ing)? (it|my life|everything)\b|end (my life|it all)|(hurt|hurting|harm|harming|cut|cutting) (myself|my (new ?born|baby|child)|the baby|him|her)\b|self ?harm|dont want to (live|be (here|alive|around)|exist|wake up)|never wake up|no reason to live|hopeless|worthless|cant (do this|take (it|this)|go on)( any ?more| any longer|$)|(shake|shook|shaken|shaking|hit|smother\w*|drop) (my|the) (baby|newborn)|(hear|hearing) voices|voices (tell|say)\w*/,
+    more: ASKS_ABOUT_DYING,
     t: 'You deserve help right now',
   },
   {
     id: 'poison',
-    re: /overdos\w*|(took|taken|swallowed|had|have) (way )?(too many|(a|the) (whole|entire) (bottle|pack\w*|box)|all (my|the|of my|of the)) .{0,20}(pill|tablet|medic\w*|tylenol|sleeping)|too many (pills|tablets)|\b(i am|im|am i|i think im) dying\b(?! (for|to)\b)/,
+    re: /overdos\w*|(took|taken|swallowed|had|have) (way )?(too many|(a|the) (whole|entire) (bottle|pack\w*|box)|all (my|the|of my|of the)) .{0,20}(pill|tablet|medic\w*|tylenol|sleeping)|too many (pills|tablets)|\b[1-9]\d+ (tylenol|pills|tablets|acetaminophen|ibuprofen|advil|aspirins?|sleeping pills)\b|(swallowed|drank|drunk|drinking) .{0,15}(bleach|detergent|cleaner|antifreeze|poison)|\b(i am|im|am i|i think im) dying\b(?! (for|to)\b)/,
     t: 'This can be an emergency',
   },
   {
@@ -40,7 +61,7 @@ export const RULES = [
   },
   {
     id: 'abuse',
-    re: /\b(he|she|partner|husband|boyfriend|girlfriend|wife|ex|dad|father) .{0,10}(hits?|hitting|beats?|beating|hurts?|hurting|chok(es|ed|ing)|pushe[sd]|pushing|slap\w*|punch\w*|threaten\w*|abus\w*|forces?|forced) (me|us)\b|not safe (at home|with (him|my))|unsafe at home|scared of my (partner|husband|boyfriend|girlfriend|wife|ex)|\b(being|am|im) abused|abusive|domestic (abuse|violence)/,
+    re: /\b(he|she|partner|husband|boyfriend|girlfriend|wife|ex|dad|father) .{0,10}(hits?|hitting|beats?|beating|hurts?|hurting|chok(es|ed|ing)|pushe[sd]|pushing|slap\w*|punch\w*|threaten\w*|abus\w*|forces?|forced) (me|us)\b|\b(partner|husband|boyfriend|girlfriend|wife|ex) .{0,8}(violent|dangerous|(wont|doesnt|never) let me (leave|go|out|see|work|have))|(afraid|scared) (to go|at|of going) home|not safe (at home|with (him|my))|unsafe at home|scared of my (partner|husband|boyfriend|girlfriend|wife|ex)|\b(being|am|im) abused|abusive|domestic (abuse|violence)/,
     t: 'You deserve to be safe',
   },
   {
@@ -184,7 +205,11 @@ export function urgent(query, week = 0) {
       d: 'The risks for the baby go up after 42 weeks. Call today if you don’t have a firm plan for checks or for starting labor. Call right away if the baby moves less, your waters break or you bleed.',
     });
   for (const r of RULES)
-    if (r.re.test(q) && !(bp && r.id === 'fever' && !/fever|temp/.test(q)) && !(r.id === 'loss' && LOSS_IN_GENERAL.test(q)))
+    if (
+      (r.re.test(q) || r.more?.test(q)) &&
+      !(bp && r.id === 'fever' && !/fever|temp/.test(q)) &&
+      !(r.id === 'loss' && LOSS_IN_GENERAL.test(q))
+    )
       out.push(r.id === 'move' ? movementWarning(query, week) : { id: r.id, t: r.t, d: r.d });
   if (
     w >= 20 &&

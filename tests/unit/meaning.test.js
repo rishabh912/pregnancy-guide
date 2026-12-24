@@ -5,7 +5,7 @@ import { byPage, helpLines, pagesForAlarm, passagesToSend, topicsWithHelp } from
 import { embedder } from '../../src/search/embedder.js';
 import { meaningSearch } from '../../src/search/meaning.js';
 import { mend, vocabulary } from '../../src/search/spelling.js';
-import { warningsFor } from '../../src/search/warnings.js';
+import { isCrisis, warningsFor } from '../../src/search/warnings.js';
 import { plain } from '../../src/search/words.js';
 import { file, guide, lines, passages } from './guide.js';
 
@@ -92,6 +92,7 @@ const warnings = (q) => warningsFor(q, mend(words, q, find.knows), 0, find(mend(
 test('frightened questions always say who to call, and everyday ones raise no alarm', () => {
   const wrong = lines('questions-alarm.txt').filter((l) => {
     const [kind, q] = l.split(' | ');
+    if (kind === 'danger') return !warnings(q).some((w) => isCrisis(w.id));
     return (kind === 'alarm') !== warnings(q).length > 0;
   });
   assert.deepEqual(wrong, []);
