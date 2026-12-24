@@ -132,8 +132,9 @@ export function pressure(query) {
 }
 
 const FIRST_FELT_BY = 24;
-const NOT_YET = {
+export const NOT_YET = {
   id: 'move',
+  isEarly: true,
   t: 'Not feeling the baby yet is common before week 24',
   d: 'Most people first feel movement between weeks 16 and 24, and later with a first baby. If you have felt nothing by week 24, tell your doctor or midwife so they can check. If you had already felt the baby and now it moves less, or you have pain or bleeding, call right away.',
 };

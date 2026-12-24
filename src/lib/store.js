@@ -12,7 +12,7 @@ const EMPTY = {
   theme: '', // '' | dark
   num: '911',
   toon: '', // 'off' hides the cartoons
-  ai: '', // 'on' once the reader has agreed to send questions to the AI
+  ai: '', // 'every' once the reader has agreed to send every question to the AI. An older 'on' didn't cover urgent ones, so it asks again
   view: 'cards', // cards | page
   meds: [],
   notes: [], // { x: text, t: time }

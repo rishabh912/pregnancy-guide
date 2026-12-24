@@ -1,7 +1,8 @@
 import { urgent } from '../../src/search/urgentSigns.js';
 import guide from '../../src/search/model/passages.json' with { type: 'json' };
 import { byPage } from '../../src/search/aiPassages.js';
-import { check, write } from './answer.js';
+import { alarmName, isCrisis, warningNamed } from '../../src/search/warnings.js';
+import { check, comfort, onlyComfort, withoutSources, write } from './answer.js';
 
 export { DailyLimit } from './dailyLimit.js';
 
@@ -10,8 +11,8 @@ const MAX_PASSAGES = 40;
 const MAX_PASSAGE_TEXT = 12_000;
 const MAX_BYTES = 5000;
 
-// Answers one question from passages of the guide. The page sends only the numbers of the passages, and this Worker looks
-// up the text itself, so nobody can use it to run the model on a text of their own.
+// Answers one question, from passages of the guide if they cover it and from the model's general knowledge if not. The page
+// sends only the numbers of the passages, and this Worker looks up the text itself.
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin') ?? '';
@@ -29,26 +30,49 @@ export default {
     if (!asked) return reply({ error: 'request' }, 400, headers);
     // The site was built from another version of the text, so the numbers would point to the wrong passages.
     if (asked.version !== guide.key) return reply({ error: 'version' }, 409, headers);
-    // The page never sends these. Someone who may be in danger gets the page's own warning, not an AI answer.
-    if (urgent(asked.question).length) return reply({ error: 'urgent' }, 422, headers);
     if (!(await hasTurnsLeft(request, env))) return reply({ error: 'limit' }, 429, headers);
 
-    const passages = byPage(asked.passages, guide.P);
-    const { text, model, isUsedUp, problems } = await firstAnswer(env, asked.question, passages);
-    const answer = text === undefined ? undefined : check(text, asked.question, passages);
-    // On your own computer the reply also says which model wrote it, what it wrote and what went wrong.
-    const details = isLocal(request.url) ? { details: { model, text, problems } } : {};
-    if (answer === undefined) return reply({ error: isUsedUp ? 'limit' : 'model', ...details }, isUsedUp ? 429 : 502, headers);
-    return reply({ answer, ...details }, 200, headers);
+    // On your own computer you can try another model, and the reply also says which model wrote it, what it used and what
+    // went wrong.
+    const isOwn = isLocal(request.url);
+    const models = isOwn && asked.compare ? [env.COMPARE_MODEL] : [env.MODEL, env.BACKUP_MODEL].filter(Boolean);
+    const { ai, used } = metered(env.AI);
+    const { result, model, isUsedUp, problems } = await firstAnswer(models, (m) => answer(ai, m, asked));
+    const details = isOwn ? { details: { model, used, problems } } : {};
+    if (!result) return reply({ error: isUsedUp ? 'limit' : 'model', ...details }, isUsedUp ? 429 : 502, headers);
+    return reply({ ...result, ...details }, 200, headers);
   },
 };
 
+/** Returns { answer, from: 'guide' | 'general' | 'comfort', caution }. */
+async function answer(ai, model, { question, passages: numbers, alarm }) {
+  // The page also finds signs by meaning, so its warning counts, and so do the words themselves if it sends none.
+  const name = alarm || alarmName(urgent(question));
+  if (isCrisis(name)) return onlyComfort(await comfort(ai, model, question));
+
+  const warning = warningNamed(name);
+  const passages = byPage(numbers, guide.P);
+  const fromGuide = passages.length ? check(await write(ai, model, question, passages, warning), question, passages) : null;
+  return fromGuide ?? withoutSources(await write(ai, model, question, [], warning));
+}
+
+/** The same AI, with a note of the tokens that each call used. */
+function metered(source) {
+  const used = [];
+  const run = async (model, input) => {
+    const result = await source.run(model, input);
+    used.push({ model, read: result?.usage?.prompt_tokens, written: result?.usage?.completion_tokens });
+    return result;
+  };
+  return { ai: { run }, used };
+}
+
 /** Asks the first model, and the next one if that fails. Cloudflare retires models now and then. */
-async function firstAnswer(env, question, passages) {
+async function firstAnswer(models, ask) {
   const problems = [];
-  for (const model of [env.MODEL, env.BACKUP_MODEL].filter(Boolean)) {
+  for (const model of models) {
     try {
-      return { text: await write(env.AI, model, question, passages), model, problems };
+      return { result: await ask(model), model, problems };
     } catch (e) {
       const isRetired = /\b(5028|410)\b|deprecated/i.test(e.message);
       // Only the model's own message is logged, never the question.
@@ -94,16 +118,17 @@ async function readQuestion(request) {
   const body = await readJson(request);
   const question = typeof body?.question === 'string' ? body.question.trim() : '';
   const passages = body?.passages;
+  const alarm = body?.alarm ?? '';
   const isFine =
     question.length > 0 &&
     question.length <= MAX_QUESTION &&
     Array.isArray(passages) &&
-    passages.length > 0 &&
     passages.length <= MAX_PASSAGES &&
     new Set(passages).size === passages.length &&
     passages.every((n) => Number.isInteger(n) && guide.P[n]) &&
-    passages.reduce((sum, n) => sum + guide.P[n].h.length, 0) <= MAX_PASSAGE_TEXT;
-  return isFine ? { question, passages, version: body.version } : null;
+    passages.reduce((sum, n) => sum + guide.P[n].h.length, 0) <= MAX_PASSAGE_TEXT &&
+    (alarm === '' || (typeof alarm === 'string' && Boolean(warningNamed(alarm))));
+  return isFine ? { question, passages, alarm, version: body.version, compare: body.compare === true } : null;
 }
 
 /** One home gets a whole block of new-style (IPv6) addresses, so those count together by their first half. */

@@ -21,7 +21,7 @@ Raw cookie dough | batter cake mix flour | Food | avoid | **Avoid raw dough and 
 Milk, yogurt and ice cream | dairy curd lassi kefir pasteurized milk cow milk | Food | ok | **Yes, if pasteurized.** Avoid raw milk and anything made from it. {food} | food-safety
 Fresh-squeezed juice | cider juice bar unpasteurized juice | Drinks | limit | **Only if pasteurized,** or boiled for at least a minute. {food} | food-safety
 Raw sprouts | alfalfa mung bean clover bean sprouts | Food | avoid | **Avoid raw. Cook them thoroughly.** {food} | food-safety
-Salad and fruit | lettuce apple melon berries vegetables grapes pineapple mango dates | Food | ok | **Yes. Wash it well first.** {safe nfood} Skip premade meat, egg or seafood salads from a deli. {food} | food-safety
+Salad and fruit | lettuce apple melon berries vegetables grapes pineapple mango dates | Food | ok | **Yes. Wash it well first.** {safe nfood} Skip premade meat, egg or seafood salads from a deli. {food} One fruit to avoid is unripe (green) papaya, which is rated possibly unsafe. {a:myth-papaya} | food-safety
 Papaya | pawpaw ripe papaya | Food | limit | **Ripe papaya is commonly eaten. Avoid unripe (green) papaya,** which is rated possibly unsafe. {a:myth-papaya} | myth-papaya
 Bitter melon | karela bitter gourd noni juice | Food | ask | **Not as a remedy.** Bitter melon and noni juice are named as possibly harmful. Ask your doctor. {safe} | medicines
 Peanuts and nuts | peanut butter almonds cashews allergy | Food | ok | **Yes,** unless you are allergic or your doctor told you not to. {nfood} | nutrition

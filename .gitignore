@@ -19,3 +19,4 @@ __pycache__/
 *.keystore
 *.pem
 *.key
+ai-answers.txt

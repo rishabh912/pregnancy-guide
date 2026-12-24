@@ -17,6 +17,8 @@
     // The second model answers if the first one fails, for example because Cloudflare has retired it.
     "MODEL": "@cf/google/gemma-4-26b-a4b-it",
     "BACKUP_MODEL": "@cf/openai/gpt-oss-20b",
+    // Only for "npm run ai:try -- --compare" on your own computer. The site never uses it.
+    "COMPARE_MODEL": "@cf/openai/gpt-oss-120b",
     // The sites that may ask, separated by commas. No folder and no slash at the end.
     "ALLOWED_ORIGINS": "https://rishabh912.github.io",
     // Answers per visitor per day. The free plan has room for a few hundred a day for everyone together.

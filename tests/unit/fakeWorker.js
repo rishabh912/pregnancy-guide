@@ -5,7 +5,7 @@ export function fakeAi(reply) {
     asked,
     async run(model, input) {
       asked.push({ model, ...input });
-      const answer = typeof reply === 'function' ? reply(model) : reply;
+      const answer = typeof reply === 'function' ? await reply(model) : reply;
       if (answer instanceof Error) throw answer;
       return typeof answer === 'string' ? { response: answer } : answer;
     },

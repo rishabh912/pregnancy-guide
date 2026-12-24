@@ -46,7 +46,7 @@ Search runs on the reader's device and sends nothing anywhere. A small language 
 - If a question misses, first check whether the guide says the answer at all, and add the fact there. `tests/unit/questions.txt` is for tuning. Never tune on `questions-heldout.txt`.
 
 ## AI answers (optional)
-The site can also offer answers written by an AI from the guide's own passages, on Cloudflare's free plan. They are off unless you set them up: see [worker/README.md](worker/README.md). Without them nothing about AI shows on the site.
+The site can also offer answers written by an AI, on Cloudflare's free plan. It uses the guide's own passages, or its general knowledge where the guide has nothing. They are off unless you set them up: see [worker/README.md](worker/README.md). Without them nothing about AI shows on the site.
 
 ## Put it online
 GitHub Pages publishes the site at `https://rishabh912.github.io/pregnancy-guide/`:

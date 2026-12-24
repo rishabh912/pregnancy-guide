@@ -10,11 +10,10 @@ import { Row } from '../components/PageLink.jsx';
 import SearchForm from '../components/SearchForm.jsx';
 import Verdict from '../components/Verdict.jsx';
 import { longDate, pregnancyOf } from '../lib/dates.js';
-import { answerById } from '../lib/guide.js';
 import { openLabel, passageFor } from '../lib/passage.js';
 import { useQuery } from '../lib/query.js';
 import { verdict } from '../lib/safety.js';
-import { helpLines, topicsWithHelp } from '../search/aiPassages.js';
+import { helpLines, pagesForAlarm } from '../search/aiPassages.js';
 import { useStore } from '../lib/store.js';
 import { loadSearch, useMeaningSearch } from '../search/loadSearch.js';
 import { warningsFor } from '../search/warnings.js';
@@ -35,6 +34,7 @@ export default function Search() {
   }, [query, week, find]);
 
   const inCrisis = warnings.some((w) => w.id === 'self');
+  const ai = found && <AiAnswer key={fixed} question={fixed} found={found} warnings={warnings} />;
   const waiting = status === 'idle' || status === 'loading';
   return (
     <>
@@ -42,8 +42,10 @@ export default function Search() {
         <SearchForm key={query} initial={query} />
       </div>
       <Warning warnings={warnings} />
-      {/* Someone in danger sees help, and nothing that distracts from it. */}
-      {!inCrisis && (
+      {/* Someone who may harm themselves sees help and, if AI answers are on, a few kind words that point to it. */}
+      {inCrisis ? (
+        ai
+      ) : (
         <>
           {fixed !== query && <p className="dim">Showing results for “{fixed}”.</p>}
           {waiting && (
@@ -51,7 +53,7 @@ export default function Search() {
               Looking for closer matches…
             </p>
           )}
-          {found && !warnings.length && <AiAnswer key={fixed} question={fixed} found={found} />}
+          {ai}
           {found?.sure && !warnings.length && <WhenToGetHelp found={found} />}
           {found ? (
             <ByMeaning found={found} query={query} warnings={warnings} />
@@ -133,17 +135,9 @@ function ByMeaning({ found, query, warnings }) {
   return <Matches found={found} query={query} />;
 }
 
-// Someone afraid for the baby gets these, and never a page about a newborn or how the baby grows.
-const AFRAID_FOR_BABY = ['movement', 'bleeding', 'miscarriage'];
-
 /** Next to a warning, matches are only links, so they can't be read as "this is fine". */
 function RelatedTopics({ found, warnings }) {
-  const afraidForBaby = warnings.some((w) => ['loss', 'beat', 'unsure'].includes(w.id));
-  const topics = afraidForBaby
-    ? AFRAID_FOR_BABY.map((id) => ({ page: `a-${id}`, title: answerById(id).q }))
-    : topicsWithHelp(found)
-        .slice(0, 4)
-        .map(({ p }) => ({ page: p.p, title: p.t }));
+  const topics = pagesForAlarm(found, warnings);
   if (!topics.length) return null;
   return (
     <>

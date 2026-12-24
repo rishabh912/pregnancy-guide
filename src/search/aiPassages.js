@@ -1,17 +1,45 @@
+import { isCrisis } from './warnings.js';
 import { isWarning } from './warningText.js';
 
 const MOST = 5;
-const WHOLE_PAGES = 2;
+const WHOLE_PAGES = 3;
 
 const isTopic = ({ p }) => p.p.startsWith('a-');
 
 /** The closest pages of the guide: the best one, and others that come near it. */
-const closest = ({ top }) => top.filter((x) => x.s > top[0].s - 0.2).slice(0, MOST);
+const closest = ({ top }) => top.filter((x, i) => x.s > top[0].s - 0.2 || (i < 3 && x.s > 0.55)).slice(0, MOST);
 
 const numbersOf = (page, all) => all.flatMap((p, n) => (p.p === page ? [n] : []));
 
+// Someone afraid for the baby gets these pages, and never one about a newborn or how the baby grows.
+const AFRAID_FOR_BABY = ['a-movement', 'a-bleeding', 'a-miscarriage'];
+// For these signs, the page about them comes first, whatever the search found.
+const PAGE_ABOUT = { move: 'a-movement', late: 'a-overdue', bleed: 'a-bleeding', bp: 'a-preeclampsia', head: 'a-preeclampsia' };
+const MOST_BESIDE_ALARM = 4;
+
+const titled = (page, all) => ({ page, title: all.find((p) => p.p === page).t });
+
+/** The pages to show and to give to the AI next to an alarm: [{ page, title }]. */
+export function pagesForAlarm(found, warnings) {
+  if (warnings.some((w) => ['loss', 'beat', 'unsure'].includes(w.id)))
+    return AFRAID_FOR_BABY.map((page) => titled(page, found.all));
+  const about = warnings.map((w) => PAGE_ABOUT[w.id]).filter(Boolean);
+  const pages = new Set([...about, ...topicsWithHelp(found).map((x) => x.p.p)]);
+  return [...pages].slice(0, MOST_BESIDE_ALARM).map((page) => titled(page, found.all));
+}
+
+/** The numbers of the passages to send with a question. None if nothing in the guide is close, or in a crisis. */
+export function passagesToSend(found, warnings) {
+  if (warnings.some((w) => isCrisis(w.id))) return [];
+  if (warnings.length)
+    return pagesForAlarm(found, warnings)
+      .slice(0, AFRAID_FOR_BABY.length)
+      .flatMap(({ page }) => numbersOf(page, found.all));
+  return found.near ? passagesForAi(found) : [];
+}
+
 /**
- * The numbers of the passages worth giving to the AI. The two closest topics go in full, and so does a week's page if it
+ * The numbers of the passages worth giving to the AI. The three closest topics go in full, and so does a week's page if it
  * answers best, because their most important line is often not the one closest to the question.
  */
 export function passagesForAi(found) {
@@ -29,8 +57,8 @@ export function passagesForAi(found) {
 export function byPage(numbers, all) {
   const pages = new Map();
   for (const n of numbers) {
-    const { p, t, s, h } = all[n];
-    if (!pages.has(p)) pages.set(p, { p, t, s, h });
+    const { p, t, s, h, kw } = all[n];
+    if (!pages.has(p)) pages.set(p, { p, t, s, h, kw });
     else {
       const page = pages.get(p);
       page.h += h;

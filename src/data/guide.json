@@ -4339,7 +4339,7 @@
    "kw": "lettuce apple melon berries vegetables grapes pineapple mango dates",
    "g": "Food",
    "v": "ok",
-   "a": "<strong>Yes. Wash it well first.</strong><sup data-c=\"29,41\"></sup> Skip premade meat, egg or seafood salads from a deli.<sup data-c=\"40\"></sup>",
+   "a": "<strong>Yes. Wash it well first.</strong><sup data-c=\"29,41\"></sup> Skip premade meat, egg or seafood salads from a deli.<sup data-c=\"40\"></sup> One fruit to avoid is unripe (green) papaya, which is rated possibly unsafe.<sup data-c=\"160\"></sup>",
    "to": "food-safety",
    "asof": "2026-12-22"
   },

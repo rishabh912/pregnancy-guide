@@ -22,10 +22,11 @@ export default function About() {
       </p>
       {AI_URL && (
         <p>
-          You can also turn on answers written by an AI. It gets your question and a few passages from this guide, and is told to
-          use nothing else. Answers that name no passage, or contain a number that is not in the passages, are not shown. It can
-          still be wrong, so check with your doctor or midwife. When a question sounds urgent, you see the guide’s own warning and
-          no AI answer.
+          You can also turn on answers written by an AI, for every question you search for. It gets your question and the closest
+          parts of this guide. If they don’t answer the question, it uses its general knowledge, and the answer says that it isn’t
+          from the guide. Every answer is marked as written by AI. Nobody reads the answers before you do, and they can be wrong,
+          so check with your doctor or midwife. When a question sounds urgent, the guide’s own warning comes first. Follow the
+          warning, whatever the AI writes.
         </p>
       )}
       <h2>Limits</h2>
@@ -55,9 +56,10 @@ export default function About() {
       </p>
       {AI_URL && (
         <p>
-          With AI answers on, each question you search for is sent to Cloudflare, which runs the AI. Your logs, dates and saved
-          questions are never sent. To stop one visitor using up the free allowance, answers are counted per internet address. The
-          address is stored only in scrambled form, and replaced the next day. You can turn AI answers off under any search.
+          With AI answers on, each question you search for, urgent ones too, is sent to Cloudflare, which runs the AI. Your logs,
+          dates and saved questions are never sent. To stop one visitor using up the free allowance, answers are counted per
+          internet address. The address is stored only in scrambled form, and replaced the next day. You can turn AI answers off
+          under any search.
         </p>
       )}
     </>

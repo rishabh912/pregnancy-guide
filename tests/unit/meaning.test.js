@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { QUESTIONS } from '../../scripts/ai-questions.js';
-import { byPage, helpLines, passagesForAi, topicsWithHelp } from '../../src/search/aiPassages.js';
+import { byPage, helpLines, pagesForAlarm, passagesToSend, topicsWithHelp } from '../../src/search/aiPassages.js';
 import { embedder } from '../../src/search/embedder.js';
 import { meaningSearch } from '../../src/search/meaning.js';
 import { mend, vocabulary } from '../../src/search/spelling.js';
@@ -52,20 +52,32 @@ test('questions the search was not tuned on', (t) => {
   assert.ok(s.first / s.total >= 0.75 && s.topThree / s.total >= 0.9);
 });
 
-test('the AI gets the passages it needs for our test questions, and urgent ones are kept from it', () => {
-  for (const { q, must = [], alert, no } of QUESTIONS) {
+test('the AI gets the passages it needs for our test questions, and none for someone in danger', () => {
+  for (const { q, must = [], alert, from, open } of QUESTIONS) {
     const question = mend(words, q, find.knows);
     const found = find(question);
-    const warning = warningsFor(q, question, 0, found)[0]?.t ?? '';
-    assert.equal(Boolean(warning), Boolean(alert), `${q}: "${warning}"`);
-    if (alert || no) continue;
-    const text = [...byPage(passagesForAi(found), passages.P), { h: helpLines(found)?.html ?? '' }]
-      .map((p) => `${p.t ?? ''} ${plain(p.h)}`)
-      .join(' ');
+    const signs = warningsFor(q, question, 0, found);
+    assert.equal(
+      signs.some((w) => !w.isEarly),
+      Boolean(alert),
+      `${q}: "${signs[0]?.t}"`,
+    );
+    const sent = byPage(passagesToSend(found, signs), passages.P);
+    if (from === 'comfort') assert.deepEqual(sent, [], q);
+    if (alert || open || (from && from !== 'guide')) continue;
+    const text = [...sent, { h: helpLines(found)?.html ?? '' }].map((p) => `${p.t ?? ''} ${plain(p.h)}`).join(' ');
     // What the AI has to work out by itself, such as "past", isn't in the guide's words.
     const missing = must.filter((r) => !r.test(text) && !/past|\^/.test(r.source));
     assert.deepEqual(missing, [], q);
   }
+});
+
+test('someone afraid for the baby gets pages about that, never one about growth', () => {
+  const pages = (q) => pagesForAlarm(find(q), warnings(q)).map((p) => p.page);
+  for (const q of ['is my baby dead', 'no heartbeat'])
+    assert.deepEqual(pages(q), ['a-movement', 'a-bleeding', 'a-miscarriage'], q);
+  assert.equal(pages('baby stopped moving today')[0], 'a-movement');
+  assert.equal(pages('i am 42 weeks and nothing is happening')[0], 'a-overdue');
 });
 
 test('when to get help is shown from the closest topic', () => {
