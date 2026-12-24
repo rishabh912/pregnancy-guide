@@ -1,7 +1,7 @@
 // Small cartoons drawn in code: one baby, one mother and one partner, with poses and props. Motion stops when the device asks for less motion.
 const SK = '#e9b48f',
   SK2 = '#d99a72',
-  INK = '#4a2b3a',
+  INK = '#33291f',
   HAIR = '#4b2e2a';
 const eye = (x, y, o) =>
   o === 'shut'
@@ -53,7 +53,7 @@ const POSE = {
   },
   listen: {
     e: 'happy',
-    x: `<path d="M80 80Q80 34 120 34T160 80" fill="none" stroke="#4a2347" stroke-width="6"/><rect x="72" y="70" width="14" height="26" rx="7" fill="#4a2347"/><rect x="154" y="70" width="14" height="26" rx="7" fill="#4a2347"/>${note(40, 84)}${note(186, 66, 'b')}`,
+    x: `<path d="M80 80Q80 34 120 34T160 80" fill="none" stroke="#2b2b2b" stroke-width="6"/><rect x="72" y="70" width="14" height="26" rx="7" fill="#2b2b2b"/><rect x="154" y="70" width="14" height="26" rx="7" fill="#2b2b2b"/>${note(40, 84)}${note(186, 66, 'b')}`,
   },
   thumb: { e: 'shut', m: '', ar: 'M146 130Q162 112 130 100', top: 1 },
   stretch: {
@@ -78,12 +78,12 @@ const POSE = {
     e: 'happy',
     ar: 'M146 128Q172 118 176 92',
     arc: 't-wave',
-    x: `<path d="M104 44L120 8L136 44z" fill="#f2b632"/><circle cx="120" cy="8" r="6" fill="#d43f5e"/><path d="M109 33l22 0M113 23h14" stroke="#4a2347" stroke-width="3"/>`,
+    x: `<path d="M104 44L120 8L136 44z" fill="#f2b632"/><circle cx="120" cy="8" r="6" fill="#d43f5e"/><path d="M109 33l22 0M113 23h14" stroke="#2b2b2b" stroke-width="3"/>`,
   },
   pack: {
     e: 'happy',
     m: 'grin',
-    x: `<g transform="translate(160 124)"><path d="M12 0v-8h18v8" fill="none" stroke="${INK}" stroke-width="4"/><rect width="42" height="34" rx="6" fill="#4a2347"/><path d="M0 14h42" stroke="#f2b632" stroke-width="4"/></g>`,
+    x: `<g transform="translate(160 124)"><path d="M12 0v-8h18v8" fill="none" stroke="${INK}" stroke-width="4"/><rect width="42" height="34" rx="6" fill="#2b2b2b"/><path d="M0 14h42" stroke="#f2b632" stroke-width="4"/></g>`,
   },
 };
 function baby(n) {
@@ -97,9 +97,9 @@ function baby(n) {
 }
 const EARLY = {
   egg: `<circle cx="120" cy="100" r="92" fill="#fbd5d3"/><g class="t-bob"><circle cx="120" cy="100" r="50" fill="#fff" opacity=".7"/><circle cx="120" cy="100" r="40" fill="#f7c873"/>${face(120, 96, '', 'smile')}<path d="M92 88h22v9q-11 8 -22 0zM126 88h22v9q-11 8 -22 0zM114 90h12" fill="${INK}" stroke="${INK}" stroke-width="3"/></g>`,
-  meet: `<circle cx="120" cy="100" r="92" fill="#fbd5d3"/><g class="t-bob"><circle cx="138" cy="102" r="44" fill="#f7c873"/>${face(138, 98, 'happy', 'grin')}</g><g class="t-swim"><path d="M44 100q-10 -9 -18 0t-18 0" fill="none" stroke="#7a5ba8" stroke-width="5" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="17" ry="12" fill="#7a5ba8"/><circle cx="66" cy="97" r="3" fill="#fff"/></g>${heart(98, 48, 1)}`,
+  meet: `<circle cx="120" cy="100" r="92" fill="#fbd5d3"/><g class="t-bob"><circle cx="138" cy="102" r="44" fill="#f7c873"/>${face(138, 98, 'happy', 'grin')}</g><g class="t-swim"><path d="M44 100q-10 -9 -18 0t-18 0" fill="none" stroke="#2f6f8f" stroke-width="5" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="17" ry="12" fill="#2f6f8f"/><circle cx="66" cy="97" r="3" fill="#fff"/></g>${heart(98, 48, 1)}`,
   seed: womb(
-    `<path d="M52 150Q120 126 188 150Q170 184 120 184T52 150z" fill="#dd8398"/><g class="t-bob"><ellipse cx="120" cy="128" rx="24" ry="21" fill="${SK}"/>${face(120, 124, 'happy', 'smile', 9)}</g><path d="M84 116L120 88L156 116" fill="none" stroke="#4a2347" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`,
+    `<path d="M52 150Q120 126 188 150Q170 184 120 184T52 150z" fill="#dd8398"/><g class="t-bob"><ellipse cx="120" cy="128" rx="24" ry="21" fill="${SK}"/>${face(120, 124, 'happy', 'smile', 9)}</g><path d="M84 116L120 88L156 116" fill="none" stroke="#2b2b2b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`,
   ),
   bean: womb(
     `<g class="t-bob"><path d="M126 50C170 50 176 104 150 128C132 146 104 150 92 164C84 172 78 162 84 152C94 134 112 130 110 112C84 104 84 50 126 50z" fill="${SK}"/>${face(126, 82, '', 'smile', 11)}<g fill="${SK2}"><circle cx="152" cy="118" r="7"/><circle cx="124" cy="140" r="6"/></g></g>${heart(134, 118, 1.1)}`,
@@ -107,7 +107,7 @@ const EARLY = {
 };
 // bump: 0 for before pregnancy and after birth, up to 1 for the last months.
 function person(o, bump = 1) {
-  const c = o.c || '#7a4a86',
+  const c = o.c || '#2f6f8f',
     s = '#cf8f68',
     dad = o.dad;
   return `<rect x="8" y="14" width="224" height="172" rx="24" fill="${o.bg || '#e9f1ec'}"/><g class="${o.k || 't-sway'}">
@@ -119,21 +119,21 @@ function person(o, bump = 1) {
 const PROP = {
   plate: `<ellipse cx="190" cy="140" rx="32" ry="12" fill="#fff"/><g class="t-hop"><circle cx="180" cy="126" r="12" fill="#d9534a"/><path d="M180 114q2 -8 9 -8" stroke="#3f7d4e" stroke-width="4" fill="none"/><path d="M190 132q2 -26 18 -26q4 18 -18 26z" fill="#5b9e58"/></g>`,
   pickle: `<g class="t-wave"><path d="M176 64q14 -14 22 2l12 52q-14 14 -26 2z" fill="#5b9e58"/><g fill="#3f7d4e"><circle cx="190" cy="78" r="3"/><circle cx="194" cy="98" r="3"/></g></g><path d="M166 136h48l-10 38h-28z" fill="#fff"/><circle cx="180" cy="132" r="14" fill="#f3a9b8"/><circle cx="200" cy="132" r="14" fill="#8a5a44"/>`,
-  clip: `<g transform="translate(160 78)"><rect width="52" height="70" rx="6" fill="#8a5a44"/><rect x="6" y="9" width="40" height="55" fill="#fff"/><rect x="16" y="-5" width="20" height="11" rx="4" fill="#4a2347"/><path d="M12 24l4 4 7 -8M12 40l4 4 7 -8M28 25h13M28 41h13M12 56h29" stroke="#1c6b52" stroke-width="3" fill="none"/></g>`,
+  clip: `<g transform="translate(160 78)"><rect width="52" height="70" rx="6" fill="#8a5a44"/><rect x="6" y="9" width="40" height="55" fill="#fff"/><rect x="16" y="-5" width="20" height="11" rx="4" fill="#2b2b2b"/><path d="M12 24l4 4 7 -8M12 40l4 4 7 -8M28 25h13M28 41h13M12 56h29" stroke="#1c6b52" stroke-width="3" fill="none"/></g>`,
   bag: `<g transform="translate(158 108)"><path d="M14 0v-14h30v14" fill="none" stroke="${INK}" stroke-width="5"/><rect width="60" height="54" rx="9" fill="#d43f5e"/><path d="M0 20h60" stroke="#fff" stroke-width="5"/></g>`,
   drop: `<g class="t-hop"><path d="M190 74q24 32 0 46q-24 -14 0 -46z" fill="#5aa9d6"/></g><path d="M170 150h40l-5 26h-30z" fill="#fff"/><path d="M173 158h34l-3 16h-28z" fill="#5aa9d6"/>`,
-  weight: `<g class="t-hop"><path d="M160 92h56" stroke="${INK}" stroke-width="7"/><rect x="152" y="72" width="14" height="40" rx="5" fill="#4a2347"/><rect x="210" y="72" width="14" height="40" rx="5" fill="#4a2347"/></g>`,
-  plane: `<g class="t-swim"><path d="M160 78l54 -16q12 0 8 9l-26 11 -18 30 -9 2 8 -27 -17 5z" fill="#4a2347"/></g><path d="M152 132q12 -14 24 0q14 -8 20 8h-46z" fill="#fff"/>`,
+  weight: `<g class="t-hop"><path d="M160 92h56" stroke="${INK}" stroke-width="7"/><rect x="152" y="72" width="14" height="40" rx="5" fill="#2b2b2b"/><rect x="210" y="72" width="14" height="40" rx="5" fill="#2b2b2b"/></g>`,
+  plane: `<g class="t-swim"><path d="M160 78l54 -16q12 0 8 9l-26 11 -18 30 -9 2 8 -27 -17 5z" fill="#2b2b2b"/></g><path d="M152 132q12 -14 24 0q14 -8 20 8h-46z" fill="#fff"/>`,
   brush: `<g class="t-wave"><rect x="170" y="98" width="52" height="9" rx="4" fill="#d43f5e"/><rect x="164" y="84" width="22" height="15" rx="3" fill="#fff"/></g>`,
   milk: `<rect x="176" y="92" width="32" height="62" rx="9" fill="#fff"/><path d="M176 118h32v27q0 9 -9 9h-14q-9 0 -9 -9z" fill="#fbe9c8"/><rect x="180" y="78" width="24" height="15" rx="4" fill="#f2b632"/><path d="M188 78q4 -13 8 0z" fill="#d99a72"/>`,
   pill: `<g class="t-hop"><rect x="162" y="86" width="56" height="24" rx="12" fill="#fff" transform="rotate(-24 190 98)"/><path d="M190 86h16a12 12 0 0 1 0 24h-16z" fill="#d43f5e" transform="rotate(-24 190 98)"/></g>`,
   cal: `<g transform="translate(158 80)"><rect width="58" height="56" rx="7" fill="#fff"/><path d="M0 7q0 -7 7 -7h44q7 0 7 7v9h-58z" fill="#d43f5e"/><path d="M13 30h32M13 43h20" stroke="${INK}" stroke-width="3" opacity=".4"/></g>${heart(204, 128, 0.8)}`,
-  pads: `<g class="t-hop"><path d="M160 116q30 -40 60 0z" fill="#7a5ba8"/><path d="M190 116v32q0 9 9 9" fill="none" stroke="${INK}" stroke-width="4"/></g>`,
+  pads: `<g class="t-hop"><path d="M160 116q30 -40 60 0z" fill="#2f6f8f"/><path d="M190 116v32q0 9 9 9" fill="none" stroke="${INK}" stroke-width="4"/></g>`,
   love: heart(188, 92, 2.2),
 };
 const SCENE = {
   mom: { x: PROP.love },
-  sleepy: { e: 'shut', m: 'flat', bg: '#dfe3f4', x: zzz(150, 78) },
+  sleepy: { e: 'shut', m: 'flat', bg: '#dcecf3', x: zzz(150, 78) },
   queasy: { e: 'flat', m: 'wavy', bg: '#e6efd9', x: PROP.drop },
   hungry: { e: 'happy', m: 'grin', bg: '#fdeccc', x: PROP.pickle },
   eat: { e: 'happy', bg: '#fdeccc', x: PROP.plate },

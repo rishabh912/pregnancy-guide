@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import Header from './components/Header.jsx';
 import TabBar from './components/TabBar.jsx';
 import { NotReviewed } from './components/notes.jsx';
@@ -10,13 +10,17 @@ import { PAGES } from './pages/index.js';
 
 export default function App() {
   const { hash, name, id } = useRoute();
-  const { ok, size } = useStore();
+  const { ok, size, theme } = useStore();
   const main = useRef(null);
   usePageScroll(main);
 
-  useEffect(() => {
-    document.documentElement.dataset.size = size;
-  }, [size]);
+  useLayoutEffect(() => {
+    const page = document.documentElement;
+    page.dataset.size = size;
+    page.dataset.theme = theme;
+    // The bar of the phone's browser follows the page.
+    document.querySelector('meta[name=theme-color]').content = theme === 'dark' ? '#000000' : '#ffffff';
+  }, [size, theme]);
 
   // The urgent signs are never held back by the first-visit notice.
   const welcome = !ok && name !== 'urgent-signs';

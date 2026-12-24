@@ -9,6 +9,7 @@ const EMPTY = {
   qs: [], // questions for the doctor
   saved: [], // ids of saved answers
   size: '', // text size: '' | l | x
+  theme: '', // '' | dark
   num: '911',
   toon: '', // 'off' hides the cartoons
   ai: '', // 'on' once the reader has agreed to send questions to the AI

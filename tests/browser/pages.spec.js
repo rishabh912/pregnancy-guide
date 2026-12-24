@@ -221,3 +221,17 @@ test('urgent signs stay in view on long pages', async ({ site, page }) => {
     await expect(page.getByRole('link', { name: 'Urgent signs', exact: true })).toBeInViewport();
   }
 });
+
+test('white is the standard, and dark mode is a choice that is kept', async ({ site, page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await site.open();
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(await background()).toBe('rgb(255, 255, 255)');
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  expect(await background()).toBe('rgb(0, 0, 0)');
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Switch to light mode' })).toBeVisible();
+  expect(await background()).toBe('rgb(0, 0, 0)');
+  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  expect(await background()).toBe('rgb(255, 255, 255)');
+});

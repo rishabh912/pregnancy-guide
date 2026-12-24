@@ -1,28 +1,30 @@
+/* White unless the reader switches to dark. */
 :root {
   color-scheme: light;
   --bg: #fff;
-  --ink: #241a26;
-  --dim: #665a69;
-  --line: #ded5df;
-  --field: #4a2347;
+  --ink: #111;
+  --dim: #595959;
+  --line: #d9d9d9;
+  --field: #111;
   --on: #fff;
-  --soft: #f6eff5;
-  --link: #7a2f73;
+  --soft: #f5f5f5;
+  --link: #0b57d0;
   --red: #b3261e;
   --redbg: #fdecea;
   --ok: #1c6b52;
   --head: 3.5rem;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+@media not print {
+  :root[data-theme='dark'] {
     color-scheme: dark;
-    --bg: #171118;
-    --ink: #f1e9f1;
-    --dim: #b9a9bb;
-    --line: #3d2f3f;
-    --field: #3a1b38;
-    --soft: #241a26;
-    --link: #e3a6da;
+    --bg: #000;
+    --ink: #f2f2f2;
+    --dim: #b0b0b0;
+    --line: #3a3a3a;
+    --field: #f2f2f2;
+    --on: #111;
+    --soft: #1a1a1a;
+    --link: #8ab4f8;
     --red: #ff8a80;
     --redbg: #3a1614;
     --ok: #7fd1b4;
@@ -99,8 +101,9 @@ header {
   top: 0;
   z-index: 5;
   height: var(--head);
-  background: var(--field);
-  color: var(--on);
+  background: var(--bg);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 header .in {
   display: flex;
@@ -114,6 +117,21 @@ header b {
     Georgia,
     serif;
   flex: 1;
+  line-height: 1.15;
+}
+.theme {
+  flex: none;
+  width: 44px;
+  padding: 0;
+}
+.theme svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 button,
 .btn {
@@ -135,9 +153,6 @@ button,
   outline: 3px solid var(--link);
   outline-offset: 2px;
 }
-header :focus-visible {
-  outline-color: #fff;
-}
 .pri {
   background: var(--field);
   color: var(--on);
@@ -150,8 +165,7 @@ header :focus-visible {
   font-weight: 600;
 }
 .hero {
-  background: var(--field);
-  color: var(--on);
+  border-bottom: 1px solid var(--line);
   padding: 10px 0 26px;
 }
 .hero .in {
@@ -162,7 +176,7 @@ header :focus-visible {
   opacity: 0.92;
 }
 .hero a {
-  color: #fff;
+  color: var(--link);
 }
 .hero a.btn {
   color: var(--ink);
@@ -823,7 +837,7 @@ ol.src li.on {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   background: #fff;
-  color: #1b141c;
+  color: #111;
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 18px;
